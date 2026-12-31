@@ -1,0 +1,10 @@
+{
+    "name": "gemini-cli",
+    "files": [
+        {
+            "path": "$HOME/.gemini",
+            "movable": true,
+            "help": "Export the following environment variable:\n\n```bash\nexport GEMINI_CLI_HOME=\"$XDG_DATA_HOME\"/gemini-cli\n```\n\nGemini CLI creates a _.gemini_ directory inside this path. Antigravity uses _~/.gemini_ too and does not read this variable: if you use both, leave the directory where it is.\n\n_Source:_ https://geminicli.com/docs/reference/configuration/\n"
+        }
+    ]
+}

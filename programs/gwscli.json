@@ -1,0 +1,10 @@
+{
+    "name": "gwscli",
+    "files": [
+        {
+            "path": "$HOME/.gwscli",
+            "movable": false,
+            "help": "Currently unsupported: the official install steps put the npm binaries, the README and the notices here. The configuration already lives in _~/.config/gwscli_.\n\n_Source:_ https://developers.google.com/workspace/guides/workspace-cli\n"
+        }
+    ]
+}

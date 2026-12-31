@@ -70,6 +70,11 @@ help() {
 
     ${FX_ITALIC}--no-skip-user${FX_RESET}      ${FX_BOLD}Display messages for files that the user ignores${FX_RESET}
 
+    ${FX_ITALIC}--unknown${FX_RESET}           ${FX_BOLD}Only list hidden entries of \$HOME that no configuration knows about${FX_RESET}
+    ${FX_ITALIC}${FX_RESET}                    Exits with 1 if there is at least one.
+
+    Extra configurations are read from \$XN_EXTRA_PROGRAMS_DIR or \$XDG_CONFIG_HOME/xdg-ninja/programs
+
     """
     printf "%b\n" "$HELPSTRING"
 }
@@ -77,6 +82,7 @@ help() {
 SKIP_OK=true
 SKIP_UNSUPPORTED=false
 SKIP_USER=true
+ONLY_UNKNOWN=false
 for i in "$@"; do
     if [ "$i" = "--help" ] || [ "$i" = "-h" ]; then
         help
@@ -93,6 +99,8 @@ for i in "$@"; do
         SKIP_USER=true
     elif [ "$i" = "--no-skip-user" ]; then
         SKIP_USER=false
+    elif [ "$i" = "--unknown" ]; then
+        ONLY_UNKNOWN=true
     fi
 done
 
@@ -231,13 +239,59 @@ check_file() {
     fi
 }
 
+# Prints the configurations of all programs.
+# The extra directory is optional and holds configurations that aren't part of this repository.
+read_programs() {
+    find "$XN_PROGRAMS_DIR" -type f -exec cat {} +
+    if [ -d "$XN_EXTRA_PROGRAMS_DIR" ]; then
+        find "$XN_EXTRA_PROGRAMS_DIR/" -type f -name '*.json' -exec cat {} +
+    fi
+}
+
+# Configured paths can contain shell patterns, so they are matched as such
+is_known() {
+    while IFS= read -r known; do
+        # shellcheck disable=SC2254
+        case "$1" in
+        $known) return 0 ;;
+        esac
+    done <<EOF
+$KNOWN
+EOF
+    return 1
+}
+
+# Lists the hidden entries of $HOME that no configuration mentions
+check_unknown() {
+    KNOWN="$(read_programs | jq -r '.files[].path | select(startswith("$HOME/")) | ltrimstr("$HOME/") | split("/")[0]')"
+    FOUND=0
+    for entry in "$HOME"/.[!.]* "$HOME"/..?*; do
+        [ -e "$entry" ] || [ -L "$entry" ] || continue
+        case "$entry" in
+        "${XDG_CONFIG_HOME:-$HOME/.config}" | "${XDG_CACHE_HOME:-$HOME/.cache}" | "$HOME/.local") continue ;;
+        esac
+        base_name=$(basename "$entry")
+        if [ "$SKIP_USER" = true ] && grep -qxF -- "$base_name" "$XN_IGNOREFILE"; then
+            continue
+        fi
+        if ! is_known "$base_name"; then
+            printf '%s\n' "$entry"
+            FOUND=1
+        fi
+    done
+    if [ "$FOUND" = 0 ]; then
+        printf 'Every hidden entry of $HOME has a configuration.\n'
+    fi
+    return "$FOUND"
+}
+
 # Reads files from programs/, calls check_file on each file specified for each program
 do_check_programs() {
     while IFS="
 " read -r name; read -r filename; read -r movable; read -r help; do
         check_file "$name" "$filename" "$movable" "$help"
     done <<EOF
-$(find "$XN_PROGRAMS_DIR" -type f -print0 | xargs -0 sed -e "s|\"path\": \"\$HOME|\"path\": \"$HOME|" | jq '.files[] as $file | .name, $file.path, $file.movable, $file.help' | sed -e 's/^"//' -e 's/"$//')
+$(read_programs | jq '.files[] as $file | .name, ($file.path | sub("^\\$HOME"; env.HOME)), $file.movable, $file.help' | sed -e 's/^"//' -e 's/"$//')
 EOF
 # sed is to trim quotes
 }
@@ -255,6 +309,9 @@ check_programs() {
 [ "$XN_PROGRAMS_DIR" ] ||
     XN_PROGRAMS_DIR="$(realpath "$0" | xargs dirname | sed 's:/bin$:/share/xdg-ninja:g')/programs"
 
+[ "$XN_EXTRA_PROGRAMS_DIR" ] ||
+    XN_EXTRA_PROGRAMS_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/xdg-ninja/programs"
+
 check_ignore_file() {
     if [ -f "$XN_IGNOREFILE" ]; then
         true
@@ -271,6 +328,11 @@ if [ "$SKIP_OK" = true ]; then
     [ "$SKIP_USER" = true ] && check_ignore_file
 else
     SKIP_USER=false
+fi
+
+if [ "$ONLY_UNKNOWN" = true ]; then
+    check_unknown
+    exit $?
 fi
 
 check_programs

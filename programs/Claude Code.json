@@ -1,8 +1,8 @@
 {
     "files": [
         {
-            "help": "Currently unsupported.\n\n_Relevant issue:_ https://github.com/anthropics/claude-code/issues/1455\n",
-            "movable": false,
+            "help": "Export the following environment variable:\n\n```bash\nexport CLAUDE_CONFIG_DIR=\"$XDG_CONFIG_HOME\"/claude\n```\n\nThe same variable moves _~/.claude.json_ and _~/.claude_, but some files stay in _~/.claude_.\n\n_Source:_ https://code.claude.com/docs/en/claude-directory\n",
+            "movable": true,
             "path": "$HOME/.claude.json"
         },
         {

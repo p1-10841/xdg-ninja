@@ -1,0 +1,10 @@
+{
+    "name": "hermes-agent",
+    "files": [
+        {
+            "path": "$HOME/.hermes",
+            "movable": true,
+            "help": "Export the following environment variable:\n\n```bash\nexport HERMES_HOME=\"$XDG_DATA_HOME\"/hermes\n```\n\n_Source:_ https://github.com/NousResearch/hermes-agent/blob/main/hermes_constants.py\n"
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+{
+    "name": "obsidian",
+    "files": [
+        {
+            "path": "$HOME/.obsidian",
+            "movable": true,
+            "help": "Obsidian creates _.obsidian_ in the root of every vault, so your _$HOME_ has been opened as a vault.\n\nRemove _$HOME_ from the vault list in Obsidian, then delete the directory. The global settings already live in _$XDG_CONFIG_HOME/obsidian_.\n\n_Source:_ https://obsidian.md/help/data-storage\n"
+        }
+    ]
+}

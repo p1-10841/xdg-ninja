@@ -1,0 +1,10 @@
+{
+    "name": "chrome-devtools-axi",
+    "files": [
+        {
+            "path": "$HOME/.chrome-devtools-axi",
+            "movable": false,
+            "help": "Currently unsupported: the path is hardcoded.\n\n_Source:_ https://github.com/kunchenguid/chrome-devtools-axi/blob/main/src/sessions.ts\n"
+        }
+    ]
+}

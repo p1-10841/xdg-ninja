@@ -1,0 +1,10 @@
+{
+    "name": "lavish-axi",
+    "files": [
+        {
+            "path": "$HOME/.lavish-axi",
+            "movable": true,
+            "help": "Export the following environment variable:\n\n```bash\nexport LAVISH_AXI_STATE_DIR=\"$XDG_STATE_HOME\"/lavish-axi\n```\n\n_Source:_ https://github.com/kunchenguid/lavish-axi/blob/main/docs/reference.md\n"
+        }
+    ]
+}

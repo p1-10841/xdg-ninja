@@ -1,0 +1,10 @@
+{
+    "name": "impeccable",
+    "files": [
+        {
+            "path": "$HOME/.impeccable",
+            "movable": true,
+            "help": "Export the following environment variable:\n\n```bash\nexport IMPECCABLE_HOME=\"$XDG_DATA_HOME\"/impeccable\n```\n\nThe launcher still looks for an existing binary in _~/.impeccable/bin_ too.\n\n_Source:_ https://github.com/pbakaus/impeccable/blob/main/skill/scripts/impeccable\n"
+        }
+    ]
+}

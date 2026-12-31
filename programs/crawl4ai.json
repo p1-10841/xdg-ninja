@@ -1,0 +1,10 @@
+{
+    "name": "crawl4ai",
+    "files": [
+        {
+            "path": "$HOME/.crawl4ai",
+            "movable": true,
+            "help": "Export the following environment variable:\n\n```bash\nexport CRAWL4_AI_BASE_DIRECTORY=\"$XDG_DATA_HOME\"/crawl4ai\n```\n\nCrawl4AI creates a _.crawl4ai_ directory inside this path. The variable must be set before the library is imported.\n\n_Source:_ https://github.com/unclecode/crawl4ai/blob/main/crawl4ai/utils.py\n"
+        }
+    ]
+}

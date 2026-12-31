@@ -1,0 +1,10 @@
+{
+    "name": "treehouse",
+    "files": [
+        {
+            "path": "$HOME/.treehouse",
+            "movable": true,
+            "help": "Export the following environment variable:\n\n```bash\nexport TREEHOUSE_ROOT=\"$XDG_DATA_HOME\"/treehouse\n```\n\nYou can also set _root_ in _$XDG_CONFIG_HOME/treehouse/config.toml_. Return the existing worktrees first: they are not moved.\n\n_Source:_ https://github.com/kunchenguid/treehouse/blob/main/docs/reference.md\n"
+        }
+    ]
+}

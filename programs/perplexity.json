@@ -1,0 +1,10 @@
+{
+    "name": "perplexity",
+    "files": [
+        {
+            "path": "$HOME/.perplexity",
+            "movable": true,
+            "help": "Export the following environment variable:\n\n```bash\nexport PPLX_HOME=\"$XDG_DATA_HOME\"/perplexity\n```\n\nPerplexity creates a _.perplexity_ directory inside this path.\n\n_Source:_ https://www.perplexity.ai/help-center/en/articles/2026121103-install-update-and-uninstall-the-perplexity-cli\n"
+        }
+    ]
+}

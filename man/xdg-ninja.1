@@ -41,6 +41,9 @@ Don't display basenames in $XN_IGNOREFILE or $XDG_CONFIG_HOME/xdg-ninja/ignore. 
 .TP
 \fB--no-skip-user\fP
 Don't ignore files that the user specified in the ignorefile.
+.TP
+\fB--unknown\fP
+Only list hidden entries of $HOME that no configuration mentions. Exits with 1 if there is at least one.
 
 
 .SH ENVIRONMENT VARIABLES
@@ -53,6 +56,10 @@ or ../share/xdg-ninja/programs/)
 Is read instead of $XDG_CONFIG_HOME/xdg-ninja/ignore or $HOME/.config/xdg-ninja/ignore.
 The ignorefile is a plain text file with the basenames of files that xdg-ninja
 will not render a warning for unless --skip-ok or --no-skip-user is specified.
+.TP
+\fB$XN_EXTRA_PROGRAMS_DIR\fP=
+A directory with extra configurations, checked together with the default ones.
+Defaults to $XDG_CONFIG_HOME/xdg-ninja/programs.
 
 .SH COPYRIGHT
 .PP
