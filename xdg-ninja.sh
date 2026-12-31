@@ -292,7 +292,7 @@ do_check_programs() {
 " read -r name; read -r filename; read -r movable; read -r help; do
         check_file "$name" "$filename" "$movable" "$help"
     done <<EOF
-$(read_programs | jq '.files[] as $file | .name, ($file.path | sub("^\\$HOME"; env.HOME)), $file.movable, $file.help' | sed -e 's/^"//' -e 's/"$//')
+$(read_programs | sed -e "s|\"path\": \"\$HOME|\"path\": \"$HOME|" | jq '.files[] as $file | .name, $file.path, $file.movable, $file.help' | sed -e 's/^"//' -e 's/"$//')
 EOF
 # sed is to trim quotes
 }
