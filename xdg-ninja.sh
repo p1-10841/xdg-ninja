@@ -244,7 +244,10 @@ check_file() {
 read_programs() {
     find "$XN_PROGRAMS_DIR" -type f -exec cat {} +
     if [ -d "$XN_EXTRA_PROGRAMS_DIR" ]; then
-        find -L "$XN_EXTRA_PROGRAMS_DIR" -type f -name '*.json' -exec cat {} +
+        # Reformatted so that any JSON layout matches the $HOME substitution.
+        # Broken files are passed on unchanged, for the caller to report.
+        find -L "$XN_EXTRA_PROGRAMS_DIR" -type f -name '*.json' \
+            -exec sh -c 'for f; do jq . "$f" 2>/dev/null || cat "$f"; done' sh {} +
     fi
 }
 
