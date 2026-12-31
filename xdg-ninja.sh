@@ -25,7 +25,6 @@ auto_set_decoder() {
         printf "Install glow for easier reading & copy-paste.\n"
     fi
 }
-auto_set_decoder
 
 unalias -a
 
@@ -104,33 +103,34 @@ for i in "$@"; do
     fi
 done
 
-if [ -z "${XDG_DATA_HOME}" ]; then
-    printf '%b%s%b\n' "${FX_BOLD}${FG_CYAN}" "The \$XDG_DATA_HOME environment variable is not set, make sure to add it to your shell's configuration before setting any of the other environment variables!" "${FX_RESET}"
-    printf "%b    ⤷ The recommended value is: %b\$HOME/.local/share%b\n" "${FX_BOLD}${FG_CYAN}" "${FX_BOLD}${FX_ITALIC}" "${FX_RESET}"
-fi
-if [ -z "${XDG_CONFIG_HOME}" ]; then
-    printf '%b%s%b\n' "${FX_BOLD}${FG_CYAN}" "The \$XDG_CONFIG_HOME environment variable is not set, make sure to add it to your shell's configuration before setting any of the other environment variables!" "${FX_RESET}"
-    printf "%b    ⤷ The recommended value is: %b\$HOME/.config%b\n" "${FX_BOLD}${FG_CYAN}" "${FX_BOLD}${FX_ITALIC}" "${FX_RESET}"
-fi
-if [ -z "${XDG_STATE_HOME}" ]; then
-    printf '%b%s%b\n' "${FX_BOLD}${FG_CYAN}" "The \$XDG_STATE_HOME environment variable is not set, make sure to add it to your shell's configuration before setting any of the other environment variables!" "${FX_RESET}"
-    printf "%b    ⤷ The recommended value is: %b\$HOME/.local/state%b\n" "${FX_BOLD}${FG_CYAN}" "${FX_BOLD}${FX_ITALIC}" "${FX_RESET}"
-fi
-if [ -z "${XDG_CACHE_HOME}" ]; then
-    printf '%b%s%b\n' "${FX_BOLD}${FG_CYAN}" "The \$XDG_CACHE_HOME environment variable is not set, make sure to add it to your shell's configuration before setting any of the other environment variables!" "${FX_RESET}"
-    printf "%b    ⤷ The recommended value is: %b\$HOME/.cache%b\n" "${FX_BOLD}${FG_CYAN}" "${FX_BOLD}${FX_ITALIC}" "${FX_RESET}"
-fi
-if [ -z "${XDG_RUNTIME_DIR}" ]; then
-    printf '%b%s%b\n' "${FX_BOLD}${FG_CYAN}" "The \$XDG_RUNTIME_DIR environment variable is not set, make sure to add it to your shell's configuration before setting any of the other environment variables!" "${FX_RESET}"
-    printf "%b    ⤷ The recommended value is: %b/run/user/\$UID%b\n" "${FX_BOLD}${FG_CYAN}" "${FX_BOLD}${FX_ITALIC}" "${FX_RESET}"
+if [ "$ONLY_UNKNOWN" = false ]; then
+    auto_set_decoder
+    if [ -z "${XDG_DATA_HOME}" ]; then
+        printf '%b%s%b\n' "${FX_BOLD}${FG_CYAN}" "The \$XDG_DATA_HOME environment variable is not set, make sure to add it to your shell's configuration before setting any of the other environment variables!" "${FX_RESET}"
+        printf "%b    ⤷ The recommended value is: %b\$HOME/.local/share%b\n" "${FX_BOLD}${FG_CYAN}" "${FX_BOLD}${FX_ITALIC}" "${FX_RESET}"
+    fi
+    if [ -z "${XDG_CONFIG_HOME}" ]; then
+        printf '%b%s%b\n' "${FX_BOLD}${FG_CYAN}" "The \$XDG_CONFIG_HOME environment variable is not set, make sure to add it to your shell's configuration before setting any of the other environment variables!" "${FX_RESET}"
+        printf "%b    ⤷ The recommended value is: %b\$HOME/.config%b\n" "${FX_BOLD}${FG_CYAN}" "${FX_BOLD}${FX_ITALIC}" "${FX_RESET}"
+    fi
+    if [ -z "${XDG_STATE_HOME}" ]; then
+        printf '%b%s%b\n' "${FX_BOLD}${FG_CYAN}" "The \$XDG_STATE_HOME environment variable is not set, make sure to add it to your shell's configuration before setting any of the other environment variables!" "${FX_RESET}"
+        printf "%b    ⤷ The recommended value is: %b\$HOME/.local/state%b\n" "${FX_BOLD}${FG_CYAN}" "${FX_BOLD}${FX_ITALIC}" "${FX_RESET}"
+    fi
+    if [ -z "${XDG_CACHE_HOME}" ]; then
+        printf '%b%s%b\n' "${FX_BOLD}${FG_CYAN}" "The \$XDG_CACHE_HOME environment variable is not set, make sure to add it to your shell's configuration before setting any of the other environment variables!" "${FX_RESET}"
+        printf "%b    ⤷ The recommended value is: %b\$HOME/.cache%b\n" "${FX_BOLD}${FG_CYAN}" "${FX_BOLD}${FX_ITALIC}" "${FX_RESET}"
+    fi
+    if [ -z "${XDG_RUNTIME_DIR}" ]; then
+        printf '%b%s%b\n' "${FX_BOLD}${FG_CYAN}" "The \$XDG_RUNTIME_DIR environment variable is not set, make sure to add it to your shell's configuration before setting any of the other environment variables!" "${FX_RESET}"
+        printf "%b    ⤷ The recommended value is: %b/run/user/\$UID%b\n" "${FX_BOLD}${FG_CYAN}" "${FX_BOLD}${FX_ITALIC}" "${FX_RESET}"
+    fi
 fi
 
 if ! command -v jq >/dev/null 2>/dev/null; then
     printf "jq is needed to run this script, but it wasn't found. Please install it to be able to use this script.\n"
     exit
 fi
-
-printf "\n"
 
 # Function to check if a string contains shell pattern matching
 has_pattern() {
@@ -244,7 +244,7 @@ check_file() {
 read_programs() {
     find "$XN_PROGRAMS_DIR" -type f -exec cat {} +
     if [ -d "$XN_EXTRA_PROGRAMS_DIR" ]; then
-        find "$XN_EXTRA_PROGRAMS_DIR/" -type f -name '*.json' -exec cat {} +
+        find -L "$XN_EXTRA_PROGRAMS_DIR" -type f -name '*.json' -exec cat {} +
     fi
 }
 
@@ -263,11 +263,12 @@ EOF
 
 # Lists the hidden entries of $HOME that no configuration mentions
 check_unknown() {
-    KNOWN="$(read_programs | jq -r '.files[].path | select(startswith("$HOME/")) | ltrimstr("$HOME/") | split("/")[0]')"
+    KNOWN="$(read_programs | jq -r '.files[].path | select(startswith("$HOME/")) | ltrimstr("$HOME/") | split("/")[0]')" || return 2
     FOUND=0
     for entry in "$HOME"/.[!.]* "$HOME"/..?*; do
         [ -e "$entry" ] || [ -L "$entry" ] || continue
         case "$entry" in
+        "${XDG_CONFIG_HOME%/}" | "${XDG_CACHE_HOME%/}" | "${XDG_DATA_HOME%/}" | "${XDG_STATE_HOME%/}" | "${XDG_RUNTIME_DIR%/}") continue ;;
         "${XDG_CONFIG_HOME:-$HOME/.config}" | "${XDG_CACHE_HOME:-$HOME/.cache}" | "$HOME/.local") continue ;;
         esac
         base_name=$(basename "$entry")
@@ -297,6 +298,7 @@ EOF
 }
 
 check_programs() {
+    printf "\n"
     printf "%bStarting to check your %b\$HOME%b.\n" "${FX_BOLD}${FX_ITALIC}" "${FG_CYAN}" "${FX_RESET}"
     printf "\n"
     do_check_programs
