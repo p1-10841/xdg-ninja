@@ -1,0 +1,10 @@
+{
+    "name": "omarchy",
+    "files": [
+        {
+            "path": "$HOME/.windows",
+            "movable": false,
+            "help": "Currently unsupported: _omarchy-windows-vm_ hardcodes this path. If you don't use the Windows VM and the directory is empty, you can delete it.\n\n_Source:_ https://github.com/basecamp/omarchy/blob/master/bin/omarchy-windows-vm\n"
+        }
+    ]
+}

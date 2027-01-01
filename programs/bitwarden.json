@@ -1,0 +1,10 @@
+{
+    "name": "bitwarden",
+    "files": [
+        {
+            "path": "$HOME/.bitwarden-ssh-agent.sock",
+            "movable": true,
+            "help": "The desktop app must see both variables, so set them for the whole graphical session:\n\n```bash\nexport BITWARDEN_SSH_AUTH_SOCK=\"$XDG_RUNTIME_DIR\"/bitwarden-ssh-agent.sock\nexport SSH_AUTH_SOCK=\"$BITWARDEN_SSH_AUTH_SOCK\"\n```\n\n_Note:_ the first variable is in the source code but not in the user guide, and a startup problem has been reported with this location: https://github.com/bitwarden/clients/issues/12417\n"
+        }
+    ]
+}

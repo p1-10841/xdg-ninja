@@ -1,0 +1,10 @@
+{
+    "name": "copilot-cli",
+    "files": [
+        {
+            "path": "$HOME/.copilot",
+            "movable": true,
+            "help": "Export the following environment variable:\n\n```bash\nexport COPILOT_HOME=\"$XDG_CONFIG_HOME\"/copilot\n```\n\nThe directory also contains data that isn't configuration. The cache already follows the platform conventions.\n\n_Source:_ https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference\n"
+        }
+    ]
+}

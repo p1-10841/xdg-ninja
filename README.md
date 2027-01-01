@@ -91,6 +91,14 @@ If this is the case, you also specify instructions on how to accomplish this in 
 
 Files in this directory can have any name, but using the name of the program is recommended.
 
+#### Private configurations
+
+Configurations that you don't want to publish go in `$XDG_CONFIG_HOME/xdg-ninja/programs`, or in the directory named by the `$XN_EXTRA_PROGRAMS_DIR` environment variable. They use the same format and are checked together with the ones in this repository, but only files ending in `.json` are read.
+
+#### Finding unknown files
+
+`xdg-ninja --unknown` lists the hidden files and directories in your `$HOME` that no configuration mentions, so you know which ones still need one. It exits with 1 if it finds any.
+
 #### Ignoring
 
 To avoid unwanted warnings, you may skip unsupported files by running `xdg-ninja --skip-unsupported`.

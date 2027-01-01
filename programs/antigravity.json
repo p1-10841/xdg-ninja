@@ -1,0 +1,10 @@
+{
+    "name": "antigravity",
+    "files": [
+        {
+            "path": "$HOME/.gemini",
+            "movable": false,
+            "help": "Currently unsupported by Antigravity and its CLI.\n\n_Relevant issue:_ https://github.com/google-antigravity/antigravity-cli/issues/2248\n\nThis directory is shared with Gemini CLI, which has its own entry.\n"
+        }
+    ]
+}

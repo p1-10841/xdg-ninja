@@ -1,0 +1,10 @@
+{
+    "name": "no-mistakes",
+    "files": [
+        {
+            "path": "$HOME/.no-mistakes",
+            "movable": true,
+            "help": "Export the following environment variable:\n\n```bash\nexport NM_HOME=\"$XDG_DATA_HOME\"/no-mistakes\n```\n\nThe daemon and every client must see the same value. The git remotes of repositories that are already initialised point to the old path.\n\n_Source:_ https://kunchenguid.github.io/no-mistakes/reference/environment/\n"
+        }
+    ]
+}

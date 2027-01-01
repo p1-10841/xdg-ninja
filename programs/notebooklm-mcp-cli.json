@@ -1,0 +1,10 @@
+{
+    "name": "notebooklm-mcp-cli",
+    "files": [
+        {
+            "path": "$HOME/.notebooklm-mcp-cli",
+            "movable": true,
+            "help": "Export the following environment variable:\n\n```bash\nexport NOTEBOOKLM_MCP_CLI_PATH=\"$XDG_DATA_HOME\"/notebooklm-mcp-cli\n```\n\n**Warning**: this directory can hold login cookies. Set the variable for the MCP server too.\n\n_Source:_ https://github.com/jacob-bd/notebooklm-mcp-cli/blob/main/src/notebooklm_tools/utils/config.py\n"
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+{
+    "name": "agent-skills",
+    "files": [
+        {
+            "path": "$HOME/.agents",
+            "movable": false,
+            "help": "Currently unsupported.\n\n_~/.agents/skills_ is a shared convention read by several coding agents (Codex, Pi, GitHub Copilot CLI, Gemini CLI). No common variable is known to move it.\n\n_Source:_ https://agentskills.io/client-implementation/adding-skills-support\n"
+        }
+    ]
+}

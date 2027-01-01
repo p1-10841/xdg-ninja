@@ -1,0 +1,10 @@
+{
+    "name": "kimi-code",
+    "files": [
+        {
+            "path": "$HOME/.kimi-code",
+            "movable": true,
+            "help": "Export the following environment variable:\n\n```bash\nexport KIMI_CODE_HOME=\"$XDG_DATA_HOME\"/kimi-code\n```\n\n_Source:_ https://github.com/MoonshotAI/kimi-code\n"
+        }
+    ]
+}
